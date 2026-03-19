@@ -1,0 +1,10 @@
+[Unit]
+Description=codexapi reconciler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projs/auth2api
+EnvironmentFile=-%h/.config/codexapi/codexapi.env
+ExecStart=%h/miniconda3/envs/codexapi/bin/python -m codexapi.reconciler --sync

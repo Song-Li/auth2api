@@ -1,0 +1,11 @@
+[Unit]
+Description=Run codexapi reconciler every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=codexapi-reconciler.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target
